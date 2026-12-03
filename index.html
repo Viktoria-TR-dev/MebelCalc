@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="description" content="MebelCalc — конструктор мебели и точный расчет сметы онлайн.">
+  <title>MebelCalc — конструктор мебели онлайн</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="MebelCalc — главная">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="m4.5 9.8 11.5 6.4 11.5-6.4M16 16.2V29M10 6.3l12 6.5v6.8"/></svg></span>
+        <span>Mebel<span>Calc</span></span>
+      </a>
+      <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Главная навигация">
+        <a href="constructor.html">Конструктор</a>
+        <a href="#templates">Шаблоны</a>
+        <a href="#steps">Прайс-лист</a>
+        <a href="#how">Как это работает</a>
+      </nav>
+      <div class="header-actions">
+        <a class="login-link" href="login.html">Войти</a>
+        <a class="button button-primary button-small" href="constructor.html">Создать проект <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ПРОЕКТИРОВАНИЕ МЕБЕЛИ ОНЛАЙН</div>
+        <h1>Конструктор мебели и точный <span>расчет сметы</span> онлайн</h1>
+        <p class="hero-description">Соберите шкаф и кухню по своим размерам, выберите материалы и скачайте готовую смету с чертежом за 5 минут.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="constructor.html">Начать расчет <span aria-hidden="true">→</span></a>
+          <button class="button button-secondary" type="button" data-open-estimate><span class="play-icon">▶</span> Смотреть пример сметы</button>
+        </div>
+        <div class="trust-row"><span><i>✓</i> Без регистрации</span><span><i>✓</i> Бесплатный экспорт в PDF</span></div>
+        <div class="hero-note"><span class="note-icon">✳</span> От идеи до готовой сметы — в одном месте</div>
+      </div>
+
+      <div class="hero-visual" aria-label="Пример чертежа шкафа и расчета сметы">
+        <div class="visual-glow"></div>
+        <div class="drawing-card">
+          <div class="drawing-top"><span>ВАШ БУДУЩИЙ ПРОЕКТ</span><span class="live-dot">● ЭСКИЗ</span></div>
+          <svg class="wardrobe-drawing" viewBox="0 0 430 360" role="img" aria-label="Схематичный чертеж шкафа шириной 800 и высотой 2000 миллиметров">
+            <defs><pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h8M0 6h8" stroke="#d7dfd4" stroke-width=".5" opacity=".55"/></pattern></defs>
+            <g fill="none" stroke="#829384" stroke-width="1.2">
+              <path d="M84 55V28H330V55M84 34H330M84 30l6 -3v6ZM330 30l-6 -3v6Z"/>
+              <path d="M350 55h25v258h-25M370 55v258M367 55l3 6 3 -6M367 313l3 -6 3 6"/>
+              <path d="M84 55 330 55 330 313 84 313Z" stroke="#52685a" stroke-width="2"/>
+              <path d="M207 55v258M84 184h246" stroke="#a3b2a5" stroke-dasharray="4 4"/>
+            </g>
+            <g fill="#4d6654" font-family="DM Sans, sans-serif" font-size="12" font-weight="700">
+              <text x="207" y="19" text-anchor="middle">800 мм</text><text x="385" y="188" text-anchor="middle" transform="rotate(90 385 188)">2000 мм</text>
+            </g>
+            <rect x="89" y="60" width="113" height="248" rx="2" fill="#e9eee7" stroke="#879b89"/>
+            <rect x="212" y="60" width="113" height="248" rx="2" fill="#e9eee7" stroke="#879b89"/>
+            <rect x="89" y="60" width="236" height="248" fill="url(#grain)" opacity=".55"/>
+            <path d="M145 60v248M268 60v248" stroke="#c1cdbf" stroke-width="1"/>
+            <path d="M193 175v18M206 175v18M316 175v18M303 175v18" stroke="#819482" stroke-width="2" stroke-linecap="round"/>
+            <path d="M84 323v14M330 323v14M375 55h12M375 313h12" stroke="#9ba99c" stroke-dasharray="2 3"/>
+            <text x="207" y="350" fill="#a0aa9f" font-size="9" text-anchor="middle" letter-spacing="2">FRONT VIEW · 1:20</text>
+          </svg>
+          <div class="drawing-legend"><span><i class="legend-line"></i> Корпус ЛДСП</span><span><i class="legend-dot"></i> Размеры, мм</span></div>
+        </div>
+        <div class="estimate-card">
+          <div class="estimate-head"><span class="estimate-icon">₽</span><span>ПРИМЕР СМЕТЫ</span><span class="estimate-check">✓</span></div>
+          <p class="estimate-label">Итого</p>
+          <div class="estimate-total">42 500 <small>₽</small></div>
+          <div class="estimate-divider"></div>
+          <div class="estimate-line"><span>ЛДСП Egger</span><strong>18 000 ₽</strong></div>
+          <div class="estimate-line"><span>Фурнитура Blum</span><strong>14 500 ₽</strong></div>
+          <div class="estimate-line"><span>Сборка</span><strong>10 000 ₽</strong></div>
+          <div class="estimate-footer"><span class="pdf-icon">PDF</span> Расчет готов к экспорту</div>
+        </div>
+        <div class="floating-tag"><span>✦</span> Расчет за 5 минут</div>
+      </div>
+    </section>
+
+    <section class="steps-section section-pad" id="steps">
+      <div class="container">
+        <div class="section-heading centered">
+          <div class="eyebrow">ПРОСТО И ПОНЯТНО</div>
+          <h2>Всего <span>3 шага</span> до готовой сметы</h2>
+          <p>Все сложные расчеты система возьмет на себя</p>
+        </div>
+        <div class="steps-grid" id="how">
+          <article class="step-card">
+            <div class="step-top"><span class="step-number">01 / 03</span><span class="step-icon"><svg viewBox="0 0 48 48"><path d="M9 10h30v28H9zM15 16h18v16H15zM9 6v8M39 6v8M6 10h8M34 10h8M24 16v16M15 24h18"/></svg></span></div>
+            <h3>Выберите базу и размеры</h3><p>Возьмите готовый шаблон и задайте габариты с нуля</p>
+          </article>
+          <article class="step-card">
+            <div class="step-top"><span class="step-number">02 / 03</span><span class="step-icon"><svg viewBox="0 0 48 48"><path d="m24 7 16 9-16 9-16-9 16-9Z"/><path d="m8 24 16 9 16-9M8 32l16 9 16-9M24 25v8M24 7v18"/></svg></span></div>
+            <h3>Настройте материалы</h3><p>Укажите тип ЛДСП, фасады, кромку, фурнитуру</p>
+          </article>
+          <article class="step-card">
+            <div class="step-top"><span class="step-number">03 / 03</span><span class="step-icon"><svg viewBox="0 0 48 48"><path d="M13 6h16l8 8v28H13zM29 6v9h8M19 23h12M19 29h12M19 35h8"/><path d="m8 14-3 3 3 3"/></svg></span></div>
+            <h3>Получите смету и чертеж</h3><p>Система сама посчитает детали, работы и сформирует КП</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section section-pad" id="templates">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">С ЧЕГО НАЧНЕМ?</div>
+          <h2>Выберите, что будем <span>проектировать</span></h2>
+          <p>Выберите тип мебели — и переходите к настройке своего проекта</p>
+        </div>
+        <div class="projects-grid">
+          <a class="project-card" href="constructor.html?type=wardrobe" data-furniture="wardrobe">
+            <div class="project-art wardrobe-art"><span class="art-label">01</span><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M39 16h102v120H39z" fill="#e4e9df" stroke="#6e806f" stroke-width="2"/><path d="M90 16v120M47 24h36v104H47zM97 24h36v104H97z" fill="#f3f5f0" stroke="#a5b2a2"/><path d="M78 75v12M102 75v12" stroke="#788c78" stroke-width="3" stroke-linecap="round"/><path d="M30 136h120" stroke="#9da99c" stroke-width="2"/></svg></div>
+            <div class="project-info"><div><h3>Шкаф-купе</h3><p>Продуманные системы хранения</p></div><span class="card-arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="constructor.html?type=kitchen" data-furniture="kitchen">
+            <div class="project-art kitchen-art"><span class="art-label">02</span><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M19 47h142v87H19z" fill="#e6ebe2" stroke="#718373" stroke-width="2"/><path d="M19 47h142v10H19z" fill="#a8b7a5"/><path d="M19 91h142M65 57v77M113 57v77" stroke="#9cae9b" stroke-width="2"/><path d="M40 77h8M85 77h8M132 77h8M40 110h8M85 110h8M132 110h8" stroke="#758a76" stroke-width="3" stroke-linecap="round"/><path d="M19 40h142" stroke="#a1b19e" stroke-width="3"/></svg></div>
+            <div class="project-info"><div><h3>Кухонный гарнитур</h3><p>Удобная кухня до миллиметра</p></div><span class="card-arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="constructor.html?type=shelving" data-furniture="shelving">
+            <div class="project-art shelves-art"><span class="art-label">03</span><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M43 14h94v122H43z" fill="#e9ede5" stroke="#718373" stroke-width="2"/><path d="M43 53h94M43 94h94" stroke="#839783" stroke-width="5"/><path d="M54 35h26v16H54zM96 16h27v35H96zM58 62h29v28H58zM99 62h27v28H99zM56 103h23v29H56zM98 103h29v29H98z" fill="#c5d0c0" stroke="#9aa997"/></svg></div>
+            <div class="project-info"><div><h3>Стеллаж / Полки</h3><p>Легкие решения для любого пространства</p></div><span class="card-arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="constructor.html?type=drawer" data-furniture="drawer">
+            <div class="project-art drawer-art"><span class="art-label">04</span><svg viewBox="0 0 180 150" aria-hidden="true"><path d="M36 45h108v89H36z" fill="#e6ebe2" stroke="#718373" stroke-width="2"/><path d="M36 45h108v17H36zM43 67h94v29H43zM43 101h94v27H43z" fill="#f3f5f0" stroke="#a3b09f"/><path d="M80 80h20M80 114h20" stroke="#788c78" stroke-width="3" stroke-linecap="round"/><path d="M31 134h118" stroke="#9da99c" stroke-width="2"/></svg></div>
+            <div class="project-info"><div><h3>Тумба / Комод</h3><p>Компактная мебель под ваши задачи</p></div><span class="card-arrow">↗</span></div>
+          </a>
+        </div>
+        <div class="bottom-cta"><div><strong>Уже знаете, что хотите создать?</strong><span>Начните проект прямо сейчас — это бесплатно</span></div><a class="button button-primary" href="constructor.html">Создать проект <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#"><span class="brand-mark"><svg viewBox="0 0 32 32"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="m4.5 9.8 11.5 6.4 11.5-6.4M16 16.2V29M10 6.3l12 6.5v6.8"/></svg></span><span>Mebel<span>Calc</span></span></a>
+      <p class="education-note">Учебный проект</p>
+      <div class="footer-links"><a href="mailto:hello@mebelcalc.ru">Контакты</a><a href="#steps">Как это работает</a><a href="#templates">Шаблоны</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2025 MebelCalc. Все права защищены.</span><span>Создано для точных мебельных расчетов <b>✳</b></span></div>
+  </footer>
+
+  <div class="modal" id="estimate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-estimate></div>
+    <div class="modal-panel">
+      <button class="modal-close" type="button" aria-label="Закрыть окно" data-close-estimate>×</button>
+      <div class="modal-kicker">ПРИМЕР РАСЧЕТА</div>
+      <h2 id="modal-title">Смета проекта</h2>
+      <p class="modal-subtitle">Шкаф-купе · 800 × 2000 × 600 мм</p>
+      <div class="modal-total"><span>Итого к оплате</span><strong>42 500 ₽</strong></div>
+      <div class="modal-items"><div><span>ЛДСП Egger</span><b>18 000 ₽</b></div><div><span>Фурнитура Blum</span><b>14 500 ₽</b></div><div><span>Сборка</span><b>10 000 ₽</b></div></div>
+      <div class="modal-foot"><span class="pdf-icon">PDF</span><span>Чертеж и деталировка включены в расчет</span></div>
+      <a class="button button-primary modal-cta" href="constructor.html">Рассчитать свой проект <span>→</span></a>
+    </div>
+  </div>
+</body>
+</html>
