@@ -1,0 +1,271 @@
+{
+  "Questionnaire": [
+    {
+      "id": 1,
+      "group": "Изделие и габариты",
+      "question": "Какой тип мебели будем проектировать?",
+      "type": "select",
+      "default": "dresser",
+      "options": [
+        {
+          "value": "dresser",
+          "label": "Комод"
+        },
+        {
+          "value": "wardrobe",
+          "label": "Шкаф-купе"
+        },
+        {
+          "value": "kitchen",
+          "label": "Кухня"
+        },
+        {
+          "value": "shelving",
+          "label": "Стеллаж"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "group": "Изделие и габариты",
+      "question": "Ширина изделия (мм)",
+      "type": "number",
+      "default": 1000,
+      "min": 300,
+      "max": 5000,
+      "unit": "мм"
+    },
+    {
+      "id": 3,
+      "group": "Изделие и габариты",
+      "question": "Высота изделия (мм)",
+      "type": "number",
+      "default": 850,
+      "min": 300,
+      "max": 3000,
+      "unit": "мм"
+    },
+    {
+      "id": 4,
+      "group": "Изделие и габариты",
+      "question": "Глубина изделия (мм)",
+      "type": "number",
+      "default": 450,
+      "min": 200,
+      "max": 1500,
+      "unit": "мм"
+    },
+    {
+      "id": 5,
+      "group": "Конструкция и материалы",
+      "question": "Количество ящиков / секций",
+      "type": "select",
+      "default": 4,
+      "options": [
+        {
+          "value": 2,
+          "label": "2"
+        },
+        {
+          "value": 3,
+          "label": "3"
+        },
+        {
+          "value": 4,
+          "label": "4"
+        },
+        {
+          "value": 5,
+          "label": "5"
+        },
+        {
+          "value": 6,
+          "label": "6"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "group": "Конструкция и материалы",
+      "question": "Материал корпуса",
+      "type": "select",
+      "default": "egger",
+      "options": [
+        {
+          "value": "ldsp_standard",
+          "label": "ЛДСП стандарт"
+        },
+        {
+          "value": "egger",
+          "label": "ЛДСП Эггер"
+        },
+        {
+          "value": "mdf",
+          "label": "МДФ"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "group": "Конструкция и материалы",
+      "question": "Цвет изделия",
+      "type": "select",
+      "default": "white_oak",
+      "options": [
+        {
+          "value": "white_oak",
+          "label": "Белый дуб"
+        },
+        {
+          "value": "graphite",
+          "label": "Графит"
+        },
+        {
+          "value": "cashmere",
+          "label": "Кашемир"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "group": "Конструкция и материалы",
+      "question": "Тип фурнитуры",
+      "type": "select",
+      "default": "ball_blum",
+      "options": [
+        {
+          "value": "roller",
+          "label": "Роликовая"
+        },
+        {
+          "value": "ball_blum",
+          "label": "Шариковая с доводчиком Blum"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "group": "Услуги и сервисы",
+      "question": "Дополнительные опции",
+      "type": "multiselect",
+      "default": [],
+      "options": [
+        {
+          "value": "reinforced_bottom",
+          "label": "Усиленное дно"
+        },
+        {
+          "value": "led",
+          "label": "LED-подсветка"
+        },
+        {
+          "value": "glass",
+          "label": "Вставки из стекла"
+        },
+        {
+          "value": "tabletop",
+          "label": "Настольница"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "group": "Услуги и сервисы",
+      "question": "Доставка и сборка",
+      "type": "select",
+      "default": "pickup",
+      "options": [
+        {
+          "value": "pickup",
+          "label": "Самовывоз"
+        },
+        {
+          "value": "delivery_assembly",
+          "label": "Доставка + сборка"
+        }
+      ]
+    }
+  ],
+  "PriceList": {
+    "currency": "RUB",
+    "items": [
+      {
+        "id": "egger",
+        "name": "ЛДСП Эггер",
+        "unit": "м²",
+        "price": 1650
+      },
+      {
+        "id": "mdf",
+        "name": "МДФ",
+        "unit": "м²",
+        "price": 3200
+      },
+      {
+        "id": "blum_guides",
+        "name": "Направляющие с доводчиком",
+        "unit": "комплект",
+        "price": 1175
+      },
+      {
+        "id": "edge",
+        "name": "Кромка",
+        "unit": "погонный метр",
+        "price": 120
+      },
+      {
+        "id": "delivery_assembly",
+        "name": "Доставка и сборка",
+        "unit": "услуга",
+        "price": 3500
+      }
+    ]
+  },
+  "DemoProject": [
+    {
+      "id": "demo_1",
+      "name": "Комод Scandi",
+      "type": "dresser",
+      "dimensions": {
+        "width": 1000,
+        "height": 850,
+        "depth": 450,
+        "unit": "мм"
+      },
+      "drawers": 4,
+      "material": "egger",
+      "color": "white_oak",
+      "hardware": "ball_blum"
+    },
+    {
+      "id": "demo_2",
+      "name": "Высокий комод",
+      "type": "dresser",
+      "dimensions": {
+        "width": 800,
+        "height": 1100,
+        "depth": 450,
+        "unit": "мм"
+      },
+      "drawers": 5,
+      "material": "egger",
+      "color": "cashmere",
+      "hardware": "ball_blum"
+    },
+    {
+      "id": "demo_3",
+      "name": "Широкая тумба",
+      "type": "dresser",
+      "dimensions": {
+        "width": 1600,
+        "height": 750,
+        "depth": 450,
+        "unit": "мм"
+      },
+      "drawers": 3,
+      "material": "egger",
+      "color": "graphite",
+      "hardware": "roller"
+    }
+  ]
+}
