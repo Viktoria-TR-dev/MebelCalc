@@ -17,7 +17,7 @@ main{max-width:1050px;margin:12px auto 40px;padding:0 18px}.intro{text-align:cen
 <body>
 <header><a class="brand" href="index.html">Mebel<span>Calc</span></a><a class="back" href="index.html">← На главную</a></header>
 <main><section class="intro"><div class="eyebrow">МИНИ-ИГРА MEBELCALC</div><h1>Мебельный Марио 🪚</h1><p>Пробегись по мастерской, собери гайки и доберись до финиша!</p></section>
-<section class="game-shell"><div class="hud"><div class="stat">🔩 Гайки <b id="score">0</b></div><div class="stat">❤️ Жизни <b id="lives">3</b></div><div class="stat">🏁 Уровень <b>1</b></div><div class="stat">⭐ Рекорд <b id="best">0</b></div><button class="stat" id="music" type="button" style="border:1px solid #526b55;color:#c8ed8c;cursor:pointer">♫ Музыка: выкл</button></div>
+<section class="game-shell"><div class="start-bar" style="display:flex;justify-content:center;padding:4px 0 12px"><button class="btn" id="startGame" type="button">▶ Начать игру</button></div><div class="hud"><div class="stat">🔩 Гайки <b id="score">0</b></div><div class="stat">❤️ Жизни <b id="lives">3</b></div><div class="stat">🏁 Уровень <b>1</b></div><div class="stat">⭐ Рекорд <b id="best">0</b></div><button class="stat" id="music" type="button" style="border:1px solid #526b55;color:#c8ed8c;cursor:pointer">♫ Музыка: выкл</button></div>
 <div class="stage"><canvas id="game" width="960" height="420" aria-label="Игровое поле платформера"></canvas>
 <div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">Мастерская зовёт!</h2><p id="overlayText">Прыгай по ящикам, собирай гайки и не сталкивайся с вредными опилочными жуками.</p><button class="btn" id="start">Начать игру</button></div></div></div>
 <div class="hint">Клавиши ← → или A / D — движение · Пробел / ↑ / W — прыжок</div>
@@ -35,7 +35,7 @@ enemies=[{x:590,y:338,v:1.2,min:575,max:660,alive:true},{x:1080,y:338,v:1.5,min:
 player={x:55,y:300,vx:0,vy:0,w:30,h:42,on:false,inv:0};camera=0}
 function reset(){score=0;lives=3;frame=0;build();updateHud()}
 function updateHud(){$('score').textContent=score;$('lives').textContent=lives}
-function start(){reset();running=true;$('overlay').hidden=true;if(!musicOn){musicOn=true;enableMusic()}requestAnimationFrame(loop)}
+function start(){if(running)return;reset();running=true;$('overlay').hidden=true;$('startGame').textContent='↻ Начать заново';if(!musicOn){musicOn=true;enableMusic()}requestAnimationFrame(loop)}
 function end(win){running=false;if(score>best){best=score;localStorage.setItem('mebelMarioBest',best);$('best').textContent=best}
 $('overlayTitle').textContent=win?'Уровень пройден! 🏆':'Попробуем ещё раз?';$('overlayText').textContent=win?'Отличная работа, мастер! Ты собрал '+score+' гаек.':'Жизни закончились. Собранные гайки: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
@@ -76,7 +76,7 @@ ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='
 if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
 ctx.restore();if(damageFlash>0){ctx.fillStyle='rgba(220,45,35,'+(damageFlash/90)+')';ctx.fillRect(0,0,W,H)}ctx.fillStyle='#264b38';ctx.font='bold 14px system-ui';ctx.fillText('МАСТЕРСКАЯ',20,28)}
 function loop(){if(!running)return;update();draw();if(running)requestAnimationFrame(loop)}
-$('start').addEventListener('click',start);
+$('start').addEventListener('click',start);$('startGame').addEventListener('click',()=>{start();$('startGame').textContent='↻ Начать заново'});
 // Небольшая оригинальная чиптюн-мелодия синтезируется браузером.
 const melody=[392,494,587,494,440,523,659,523,392,494,587,784,659,587,494,440];
 function musicStep(){if(!audioCtx||!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.value=melody[noteIndex++%melody.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.16);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.17)}
