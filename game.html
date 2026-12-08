@@ -65,12 +65,19 @@ for(const e of enemies){if(!e.alive)continue;ctx.fillStyle='#6b513d';ctx.fillRec
 function cabinet(x,y,w,h){ctx.fillStyle='#855638';ctx.fillRect(x,y,w,h);ctx.fillStyle='#b9814e';ctx.fillRect(x+5,y+5,w-10,h-10);ctx.strokeStyle='#5e3d2c';ctx.lineWidth=3;ctx.strokeRect(x+5,y+5,w-10,h-10);ctx.fillStyle='#e2bd78';ctx.fillRect(x+w-13,y+h*.45,4,9);ctx.fillStyle='#65452e';ctx.fillRect(x+8,y+h-5,8,7);ctx.fillRect(x+w-16,y+h-5,8,7)}
 cabinet(360,ground-82,48,82);cabinet(870,ground-105,58,105);cabinet(1390,ground-75,72,75);
 ctx.fillStyle='#a76f45';ctx.fillRect(615,ground-35,54,35);ctx.fillStyle='#d5a06a';ctx.fillRect(610,ground-40,64,8);ctx.fillStyle='#68452e';ctx.fillRect(620,ground-5,7,10);ctx.fillRect(657,ground-5,7,10);
-// Напарник-робот «Шурупчик» летит рядом с мастером.
-const buddyX=player.x-39+Math.sin(frame*.08)*5,buddyY=player.y+8+Math.sin(frame*.13)*7;
-ctx.fillStyle='#557d78';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(buddyX,buddyY,27,25,7);else ctx.rect(buddyX,buddyY,27,25);ctx.fill();
+// Шурупчик — помощник в мастерской: катит ящик с инструментами и подкручивает крепёж.
+const buddyX=Math.max(8,player.x-48),buddyY=ground-39+Math.sin(frame*.09)*1.2;
+ctx.fillStyle='#557d78';ctx.beginPath();ctx.roundRect(buddyX,buddyY,27,25,7);ctx.fill();
 ctx.fillStyle='#c8ed8c';ctx.fillRect(buddyX+6,buddyY+7,5,5);ctx.fillRect(buddyX+16,buddyY+7,5,5);
 ctx.fillStyle='#e2bd78';ctx.fillRect(buddyX+10,buddyY-6,7,6);ctx.fillStyle='#314b38';ctx.fillRect(buddyX+11,buddyY+17,6,3);
-ctx.strokeStyle='#557d78';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(buddyX+13,buddyY+25);ctx.lineTo(buddyX+13,buddyY+30+Math.sin(frame*.2)*3);ctx.stroke();
+// Рука с гаечным ключом совершает рабочее вращательное движение.
+const toolAngle=Math.sin(frame*.18)*.45;
+ctx.save();ctx.translate(buddyX+23,buddyY+15);ctx.rotate(toolAngle);
+ctx.strokeStyle='#d9dfcf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(13,-7);ctx.stroke();
+ctx.beginPath();ctx.arc(14,-8,4,0,Math.PI*2);ctx.stroke();ctx.restore();
+// Небольшой ящик с инструментами, который робот везёт за собой.
+ctx.fillStyle='#b9783f';ctx.fillRect(buddyX-17,ground-20,15,12);ctx.fillStyle='#e6c27a';ctx.fillRect(buddyX-15,ground-23,11,4);
+ctx.fillStyle='#344b3b';ctx.beginPath();ctx.arc(buddyX-13,ground-5,3,0,Math.PI*2);ctx.arc(buddyX-5,ground-5,3,0,Math.PI*2);ctx.fill();
 // Finish flag
 ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='#e7efb1';ctx.beginPath();ctx.moveTo(worldW-88,ground-112);ctx.lineTo(worldW-35,ground-94);ctx.lineTo(worldW-88,ground-75);ctx.fill();
 if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
@@ -80,8 +87,24 @@ $('start').addEventListener('click',start);$('startGame').addEventListener('clic
 // Небольшая оригинальная чиптюн-мелодия синтезируется браузером.
 const melody=[392,494,587,494,440,523,659,523,392,494,587,784,659,587,494,440];
 function musicStep(){if(!audioCtx||!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.value=melody[noteIndex++%melody.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.16);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.17)}
-function enableMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('music').textContent='♫ Нет аудио';return}audioCtx=audioCtx||new AC();audioCtx.resume().then(()=>{if(!musicOn)return;clearInterval(musicTimer);musicStep();musicTimer=setInterval(musicStep,190);$('music').textContent='♫ Музыка: вкл'}).catch(()=>{$('music').textContent='♫ Нажми для звука'})}
-function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);$('music').textContent='♫ Музыка: выкл'}else{musicOn=true;enableMusic()}}
+let musicStarting=false;
+function stopMusic(){clearInterval(musicTimer);musicTimer=null}
+function enableMusic(){
+if(!musicOn||musicStarting||musicTimer)return;
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC){$('music').textContent='♫ Нет аудио';return}
+audioCtx=audioCtx||new AC();musicStarting=true;
+audioCtx.resume().then(()=>{
+musicStarting=false;
+if(!musicOn||musicTimer)return;
+musicStep();musicTimer=setInterval(musicStep,240);
+$('music').textContent='♫ Музыка: вкл';
+}).catch(()=>{musicStarting=false;$('music').textContent='♫ Нажми для звука'});
+}
+function toggleMusic(){
+if(musicOn){musicOn=false;stopMusic();$('music').textContent='♫ Музыка: выкл'}
+else{musicOn=true;enableMusic()}
+}
 $('music').addEventListener('click',toggleMusic);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','w','W'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=true});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=false});
