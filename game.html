@@ -16,10 +16,10 @@ main{max-width:1050px;margin:12px auto 40px;padding:0 18px}.intro{text-align:cen
 </style></head>
 <body>
 <header><a class="brand" href="index.html">Mebel<span>Calc</span></a><a class="back" href="index.html">← На главную</a></header>
-<main><section class="intro"><div class="eyebrow">МИНИ-ИГРА MEBELCALC</div><h1>Мебельный Марио 🪚</h1><p>Пробегись по мастерской, собери гайки и доберись до финиша!</p></section>
+<main><section class="intro"><div class="eyebrow">МИНИ-ИГРА MEBELCALC</div><h1>Мебельный Марио 🪚</h1><p>Заказ «шкаф на вчера» уже горит! Собирай гайки, уворачивайся от жуков и не беси прораба.</p></section>
 <section class="game-shell"><div class="start-bar" style="display:flex;justify-content:center;padding:4px 0 12px"><button class="btn" id="startGame" type="button">▶ Начать игру</button></div><div class="hud"><div class="stat">🔩 Гайки <b id="score">0</b></div><div class="stat">❤️ Жизни <b id="lives">3</b></div><div class="stat">🏁 Уровень <b>1</b></div><div class="stat">⭐ Рекорд <b id="best">0</b></div><button class="stat" id="music" type="button" style="border:1px solid #526b55;color:#c8ed8c;cursor:pointer">♫ Музыка: выкл</button></div>
 <div class="stage"><canvas id="game" width="960" height="420" aria-label="Игровое поле платформера"></canvas>
-<div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">Мастерская зовёт!</h2><p id="overlayText">Прыгай по ящикам, собирай гайки и не сталкивайся с вредными опилочными жуками.</p><button class="btn" id="start">Начать игру</button></div></div></div>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">Мастерская зовёт!</h2><p id="overlayText">Заказчик уже звонит в пятый раз. Собирай гайки, обходи жуков и постарайся не перепутать верх с низом!</p><button class="btn" id="start">Начать игру</button></div></div></div>
 <div class="hint">Клавиши ← → или A / D — движение · Пробел / ↑ / W — прыжок</div>
 <div class="controls"><button class="ctrl" data-key="left" aria-label="Влево">←</button><button class="ctrl jump" data-key="jump">ПРЫЖОК ↑</button><button class="ctrl" data-key="right" aria-label="Вправо">→</button></div>
 </section><div class="legend"><span>Собирай гайки</span><span>Перепрыгивай препятствия</span><span>Дойди до флага</span></div></main>
@@ -29,6 +29,7 @@ const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H
 const $=id=>document.getElementById(id);let keys={},running=false,score=0,lives=3,frame=0,camera=0,player,coins=[],enemies=[],platforms=[],audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0,damageFlash=0,best=Number(localStorage.getItem('mebelMarioBest')||0);
 $('best').textContent=best;
 const worldW=2200,ground=370;
+const buddyLines=['Я не прыгаю. Я на смене!','Ключ на 12… кто видел?!','Гайки собирай, я их посчитаю!','Заказчик сказал: «на вчера»…','Это не брак, это вентиляция!'];
 function build(){platforms=[{x:0,y:ground,w:worldW,h:50},{x:210,y:305,w:130,h:18},{x:430,y:260,w:140,h:18},{x:680,y:310,w:150,h:18},{x:940,y:270,w:140,h:18},{x:1190,y:305,w:170,h:18},{x:1480,y:250,w:150,h:18},{x:1740,y:300,w:160,h:18}];
 coins=[260,300,480,525,730,780,985,1030,1240,1300,1530,1580,1800,1850,1980].map((x,i)=>({x,y:[265,265,220,220,270,270,230,230,265,265,210,210,260,260,325][i],got:false}));
 enemies=[{x:590,y:338,v:1.2,min:575,max:660,alive:true},{x:1080,y:338,v:1.5,min:1060,max:1160,alive:true},{x:1660,y:338,v:1.7,min:1640,max:1710,alive:true}];
@@ -37,7 +38,7 @@ function reset(){score=0;lives=3;frame=0;build();updateHud()}
 function updateHud(){$('score').textContent=score;$('lives').textContent=lives}
 function start(){if(running)return;reset();running=true;$('overlay').hidden=true;$('startGame').textContent='↻ Начать заново';if(!musicOn){musicOn=true;enableMusic()}requestAnimationFrame(loop)}
 function end(win){running=false;if(score>best){best=score;localStorage.setItem('mebelMarioBest',best);$('best').textContent=best}
-$('overlayTitle').textContent=win?'Уровень пройден! 🏆':'Попробуем ещё раз?';$('overlayText').textContent=win?'Отличная работа, мастер! Ты собрал '+score+' гаек.':'Жизни закончились. Собранные гайки: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
+$('overlayTitle').textContent=win?'Сдал объект! 🏆':'Ну и кто так собирает?!';$('overlayText').textContent=win?'Шкаф стоит, заказчик молчит! Собрано гаек: '+score+' гаек.':'Ой, мастер ушёл на перекур. Гаек собрано: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function update(){frame++;let dir=(keys.right?1:0)-(keys.left?1:0);player.vx=dir*3.7;if((keys.jump||keys.up)&&player.on){player.vy=-11.8;player.on=false}
 player.vy=Math.min(player.vy+.52,13);player.x=Math.max(0,Math.min(worldW-player.w,player.x+player.vx));let oldY=player.y;player.y+=player.vy;player.on=false;
@@ -78,6 +79,16 @@ ctx.beginPath();ctx.arc(14,-8,4,0,Math.PI*2);ctx.stroke();ctx.restore();
 // Небольшой ящик с инструментами, который робот везёт за собой.
 ctx.fillStyle='#b9783f';ctx.fillRect(buddyX-17,ground-20,15,12);ctx.fillStyle='#e6c27a';ctx.fillRect(buddyX-15,ground-23,11,4);
 ctx.fillStyle='#344b3b';ctx.beginPath();ctx.arc(buddyX-13,ground-5,3,0,Math.PI*2);ctx.arc(buddyX-5,ground-5,3,0,Math.PI*2);ctx.fill();
+// Шурупчик время от времени комментирует рабочий процесс.
+const jokePhase=frame%300;
+if(jokePhase<145){
+const joke=buddyLines[Math.floor(frame/300)%buddyLines.length];
+ctx.font='bold 12px system-ui';const bubbleW=Math.min(210,ctx.measureText(joke).width+18),bubbleX=buddyX-24,bubbleY=buddyY-43;
+ctx.fillStyle='#fff9df';ctx.strokeStyle='#55715b';ctx.lineWidth=2;
+ctx.beginPath();ctx.roundRect(bubbleX,bubbleY,bubbleW,25,8);ctx.fill();ctx.stroke();
+ctx.beginPath();ctx.moveTo(bubbleX+23,bubbleY+23);ctx.lineTo(bubbleX+18,bubbleY+31);ctx.lineTo(bubbleX+36,bubbleY+23);ctx.fill();ctx.stroke();
+ctx.fillStyle='#294331';ctx.fillText(joke,bubbleX+9,bubbleY+17);
+}
 // Finish flag
 ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='#e7efb1';ctx.beginPath();ctx.moveTo(worldW-88,ground-112);ctx.lineTo(worldW-35,ground-94);ctx.lineTo(worldW-88,ground-75);ctx.fill();
 if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
