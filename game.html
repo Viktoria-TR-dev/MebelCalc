@@ -79,16 +79,16 @@ ctx.beginPath();ctx.arc(14,-8,4,0,Math.PI*2);ctx.stroke();ctx.restore();
 // Небольшой ящик с инструментами, который робот везёт за собой.
 ctx.fillStyle='#b9783f';ctx.fillRect(buddyX-17,ground-20,15,12);ctx.fillStyle='#e6c27a';ctx.fillRect(buddyX-15,ground-23,11,4);
 ctx.fillStyle='#344b3b';ctx.beginPath();ctx.arc(buddyX-13,ground-5,3,0,Math.PI*2);ctx.arc(buddyX-5,ground-5,3,0,Math.PI*2);ctx.fill();
-// Шурупчик время от времени комментирует рабочий процесс.
-const jokePhase=frame%300;
-if(jokePhase<145){
-const joke=buddyLines[Math.floor(frame/300)%buddyLines.length];
-ctx.font='bold 12px system-ui';const bubbleW=Math.min(210,ctx.measureText(joke).width+18),bubbleX=buddyX-24,bubbleY=buddyY-43;
+// Постоянное облачко Шурупчика — рисуем простыми Canvas-командами
+// для совместимости и чтобы реплики были заметны сразу.
+const joke=buddyLines[Math.floor(frame/240)%buddyLines.length];
+ctx.font='bold 12px system-ui';
+const bubbleW=Math.min(220,ctx.measureText(joke).width+20);
+const bubbleX=buddyX-28,bubbleY=buddyY-43;
 ctx.fillStyle='#fff9df';ctx.strokeStyle='#55715b';ctx.lineWidth=2;
-ctx.beginPath();ctx.roundRect(bubbleX,bubbleY,bubbleW,25,8);ctx.fill();ctx.stroke();
-ctx.beginPath();ctx.moveTo(bubbleX+23,bubbleY+23);ctx.lineTo(bubbleX+18,bubbleY+31);ctx.lineTo(bubbleX+36,bubbleY+23);ctx.fill();ctx.stroke();
-ctx.fillStyle='#294331';ctx.fillText(joke,bubbleX+9,bubbleY+17);
-}
+ctx.fillRect(bubbleX,bubbleY,bubbleW,27);ctx.strokeRect(bubbleX,bubbleY,bubbleW,27);
+ctx.beginPath();ctx.moveTo(bubbleX+22,bubbleY+26);ctx.lineTo(bubbleX+17,bubbleY+34);ctx.lineTo(bubbleX+36,bubbleY+26);ctx.closePath();ctx.fill();ctx.stroke();
+ctx.fillStyle='#294331';ctx.fillText(joke,bubbleX+10,bubbleY+18);
 // Finish flag
 ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='#e7efb1';ctx.beginPath();ctx.moveTo(worldW-88,ground-112);ctx.lineTo(worldW-35,ground-94);ctx.lineTo(worldW-88,ground-75);ctx.fill();
 if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
