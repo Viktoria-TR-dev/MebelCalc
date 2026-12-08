@@ -26,7 +26,7 @@ main{max-width:1050px;margin:12px auto 40px;padding:0 18px}.intro{text-align:cen
 <script>
 (()=>{
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H=420;
-const $=id=>document.getElementById(id);let keys={},running=false,score=0,lives=3,frame=0,camera=0,player,coins=[],enemies=[],platforms=[],audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0,best=Number(localStorage.getItem('mebelMarioBest')||0);
+const $=id=>document.getElementById(id);let keys={},running=false,score=0,lives=3,frame=0,camera=0,player,coins=[],enemies=[],platforms=[],audioCtx=null,musicTimer=null,musicOn=false,noteIndex=0,damageFlash=0,best=Number(localStorage.getItem('mebelMarioBest')||0);
 $('best').textContent=best;
 const worldW=2200,ground=370;
 function build(){platforms=[{x:0,y:ground,w:worldW,h:50},{x:210,y:305,w:130,h:18},{x:430,y:260,w:140,h:18},{x:680,y:310,w:150,h:18},{x:940,y:270,w:140,h:18},{x:1190,y:305,w:170,h:18},{x:1480,y:250,w:150,h:18},{x:1740,y:300,w:160,h:18}];
@@ -35,7 +35,7 @@ enemies=[{x:590,y:338,v:1.2,min:575,max:660,alive:true},{x:1080,y:338,v:1.5,min:
 player={x:55,y:300,vx:0,vy:0,w:30,h:42,on:false,inv:0};camera=0}
 function reset(){score=0;lives=3;frame=0;build();updateHud()}
 function updateHud(){$('score').textContent=score;$('lives').textContent=lives}
-function start(){reset();running=true;$('overlay').hidden=true;requestAnimationFrame(loop)}
+function start(){reset();running=true;$('overlay').hidden=true;if(!musicOn)enableMusic();requestAnimationFrame(loop)}
 function end(win){running=false;if(score>best){best=score;localStorage.setItem('mebelMarioBest',best);$('best').textContent=best}
 $('overlayTitle').textContent=win?'Уровень пройден! 🏆':'Попробуем ещё раз?';$('overlayText').textContent=win?'Отличная работа, мастер! Ты собрал '+score+' гаек.':'Жизни закончились. Собранные гайки: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
@@ -44,14 +44,17 @@ player.vy=Math.min(player.vy+.52,13);player.x=Math.max(0,Math.min(worldW-player.
 for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+5&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.on=true}}
 if(player.y>H+40){hurt()}
 for(const c of coins){if(!c.got&&hit(player,{x:c.x-10,y:c.y-10,w:20,h:20})){c.got=true;score+=10;updateHud()}}
-for(const e of enemies){if(!e.alive)continue;e.x+=e.v;if(e.x<e.min||e.x>e.max)e.v*=-1;
-if(hit(player,{x:e.x,y:e.y,w:30,h:30})){
-// Надёжное определение прыжка сверху: проверяем положение ног до перемещения.
-if(player.vy>0&&oldY+player.h<=e.y+14){e.alive=false;player.y=e.y-player.h;player.vy=-7;score+=20;updateHud()}
-else if(player.inv<=0)hurt()
+for(const e of enemies){if(!e.alive)continue;
+const enemyPrevX=e.x;e.x+=e.v;if(e.x<e.min||e.x>e.max)e.v*=-1;
+const horizontal=player.x+player.w>e.x+3&&player.x<e.x+27;
+const vertical=player.y+player.h>e.y+3&&player.y<e.y+30;
+if(horizontal&&vertical){
+const crossedFromAbove=player.vy>0&&oldY+player.h<=e.y+18;
+if(crossedFromAbove){e.alive=false;player.y=e.y-player.h;player.vy=-8;score+=20;updateHud()}
+else if(player.inv<=0){hurt()}
 }}
-if(player.inv>0)player.inv--;camera=Math.max(0,Math.min(worldW-W,player.x-W*.36));if(player.x>worldW-100)end(true)}
-function hurt(){if(player.inv>0)return;lives--;updateHud();if(lives<=0){end(false);return}player.x=Math.max(30,player.x-90);player.y=250;player.vy=-5;player.inv=100}
+if(player.inv>0)player.inv--;if(damageFlash>0)damageFlash--;camera=Math.max(0,Math.min(worldW-W,player.x-W*.36));if(player.x>worldW-100)end(true)}
+function hurt(){if(player.inv>0||!running)return;lives=Math.max(0,lives-1);player.inv=110;damageFlash=24;updateHud();if(lives<=0){end(false);return}player.vy=-6;player.x=Math.max(30,player.x-45);}
 function draw(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8dc8b2');g.addColorStop(1,'#e1e6b8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-camera,0);
 ctx.fillStyle='#78ad91';for(let i=0;i<14;i++){let x=i*190;ctx.beginPath();ctx.arc(x+45,ground,90,Math.PI,0);ctx.fill()}
 for(let i=0;i<worldW;i+=100){ctx.fillStyle=i%200?'#527b55':'#5f875c';ctx.fillRect(i,ground,100,50);ctx.fillStyle='#9bbd75';ctx.fillRect(i,ground,100,8);for(let j=12;j<90;j+=28){ctx.fillStyle='#78965f';ctx.fillRect(i+j,ground+20,12,5)}}
@@ -64,20 +67,22 @@ cabinet(360,ground-82,48,82);cabinet(870,ground-105,58,105);cabinet(1390,ground-
 ctx.fillStyle='#a76f45';ctx.fillRect(615,ground-35,54,35);ctx.fillStyle='#d5a06a';ctx.fillRect(610,ground-40,64,8);ctx.fillStyle='#68452e';ctx.fillRect(620,ground-5,7,10);ctx.fillRect(657,ground-5,7,10);
 // Напарник-робот «Шурупчик» летит рядом с мастером.
 const buddyX=player.x-39+Math.sin(frame*.08)*5,buddyY=player.y+8+Math.sin(frame*.13)*7;
-ctx.fillStyle='#557d78';ctx.beginPath();ctx.roundRect(buddyX,buddyY,27,25,7);ctx.fill();
+ctx.fillStyle='#557d78';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(buddyX,buddyY,27,25,7);else ctx.rect(buddyX,buddyY,27,25);ctx.fill();
 ctx.fillStyle='#c8ed8c';ctx.fillRect(buddyX+6,buddyY+7,5,5);ctx.fillRect(buddyX+16,buddyY+7,5,5);
 ctx.fillStyle='#e2bd78';ctx.fillRect(buddyX+10,buddyY-6,7,6);ctx.fillStyle='#314b38';ctx.fillRect(buddyX+11,buddyY+17,6,3);
 ctx.strokeStyle='#557d78';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(buddyX+13,buddyY+25);ctx.lineTo(buddyX+13,buddyY+30+Math.sin(frame*.2)*3);ctx.stroke();
 // Finish flag
 ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='#e7efb1';ctx.beginPath();ctx.moveTo(worldW-88,ground-112);ctx.lineTo(worldW-35,ground-94);ctx.lineTo(worldW-88,ground-75);ctx.fill();
 if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
-ctx.restore();ctx.fillStyle='#264b38';ctx.font='bold 14px system-ui';ctx.fillText('МАСТЕРСКАЯ',20,28)}
+ctx.restore();if(damageFlash>0){ctx.fillStyle='rgba(220,45,35,'+(damageFlash/90)+')';ctx.fillRect(0,0,W,H)}ctx.fillStyle='#264b38';ctx.font='bold 14px system-ui';ctx.fillText('МАСТЕРСКАЯ',20,28)}
 function loop(){if(!running)return;update();draw();if(running)requestAnimationFrame(loop)}
 $('start').addEventListener('click',start);
 // Небольшая оригинальная чиптюн-мелодия синтезируется браузером.
 const melody=[392,494,587,494,440,523,659,523,392,494,587,784,659,587,494,440];
 function musicStep(){if(!audioCtx||!musicOn)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.value=melody[noteIndex++%melody.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.035,audioCtx.currentTime+.015);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.16);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.17)}
-$('music').addEventListener('click',()=>{musicOn=!musicOn;if(musicOn){const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=audioCtx||new AC();audioCtx.resume();musicStep();musicTimer=setInterval(musicStep,190);$('music').textContent='♫ Музыка: вкл'}else{$('music').textContent='♫ Нет аудио'}}else{clearInterval(musicTimer);$('music').textContent='♫ Музыка: выкл'}});
+function enableMusic(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){$('music').textContent='♫ Нет аудио';return}audioCtx=audioCtx||new AC();audioCtx.resume().then(()=>{if(!musicOn)return;clearInterval(musicTimer);musicStep();musicTimer=setInterval(musicStep,190);$('music').textContent='♫ Музыка: вкл'}).catch(()=>{$('music').textContent='♫ Нажми для звука'})}
+function toggleMusic(){if(musicOn){musicOn=false;clearInterval(musicTimer);$('music').textContent='♫ Музыка: выкл'}else{musicOn=true;enableMusic()}}
+$('music').addEventListener('click',toggleMusic);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','w','W'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=true});
 window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=false});
 document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;const on=e=>{e.preventDefault();keys[k]=true},off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)});
