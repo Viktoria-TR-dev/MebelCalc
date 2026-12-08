@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251e"><title>Мебельный Марио — MebelCalc</title>
+<style>
+:root{color-scheme:dark;--bg:#17251e;--panel:#22352a;--lime:#c8ed8c;--cream:#f4f1df;--muted:#a9b8a8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#304b37 0,#17251e 65%);color:var(--cream);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:auto;padding:0 20px}a{color:var(--lime);text-decoration:none;font-weight:700}.brand{font-size:21px;color:white}.brand span{color:var(--lime)}.back{font-size:14px}
+main{max-width:1050px;margin:12px auto 40px;padding:0 18px}.intro{text-align:center;margin:14px 0 18px}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:2px}.intro h1{font-size:clamp(28px,5vw,46px);margin:7px 0}.intro p{color:var(--muted);margin:0}
+.game-shell{background:#101a14;border:1px solid #48614b;border-radius:20px;padding:14px;box-shadow:0 24px 70px #0007}.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:2px 4px 12px;flex-wrap:wrap}.stat{background:var(--panel);padding:8px 13px;border-radius:10px;font-size:13px;color:var(--muted)}.stat b{color:var(--lime);font-size:16px;margin-left:5px}
+.stage{position:relative;overflow:hidden;border-radius:12px;background:#a9d8c0;aspect-ratio:16/7;min-height:220px}canvas{display:block;width:100%;height:100%;image-rendering:pixelated}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#101a14b9;text-align:center;padding:20px}.overlay[hidden]{display:none}.dialog{max-width:420px}.dialog h2{font-size:28px;margin:0 0 8px}.dialog p{color:#d7e3d4;line-height:1.5}.btn{border:0;border-radius:999px;background:var(--lime);color:#18251c;font-weight:900;padding:12px 24px;font-size:15px;cursor:pointer}.hint{text-align:center;color:var(--muted);font-size:12px;margin:12px 0 2px}
+.controls{display:flex;justify-content:center;gap:12px;margin:14px auto 0;user-select:none;touch-action:none}.ctrl{width:64px;height:54px;border:1px solid #526b55;border-radius:14px;background:#263a2d;color:white;font-size:23px;font-weight:800;touch-action:none}.ctrl:active{background:#405b42}.jump{width:100px;background:#344d38;color:var(--lime)}
+.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:18px}.legend span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--lime);margin-right:7px}
+@media(min-width:700px){.controls{display:none}}@media(max-width:600px){.game-shell{padding:9px;border-radius:15px}.stage{aspect-ratio:4/3;min-height:260px}.hud{justify-content:center}.stat{padding:7px 10px}.intro p{font-size:13px}}
+</style></head>
+<body>
+<header><a class="brand" href="index.html">Mebel<span>Calc</span></a><a class="back" href="index.html">← На главную</a></header>
+<main><section class="intro"><div class="eyebrow">МИНИ-ИГРА ME BELCALC</div><h1>Мебельный Марио 🪚</h1><p>Пробегись по мастерской, собери гайки и доберись до финиша!</p></section>
+<section class="game-shell"><div class="hud"><div class="stat">🔩 Гайки <b id="score">0</b></div><div class="stat">❤️ Жизни <b id="lives">3</b></div><div class="stat">🏁 Уровень <b>1</b></div><div class="stat">⭐ Рекорд <b id="best">0</b></div></div>
+<div class="stage"><canvas id="game" width="960" height="420" aria-label="Игровое поле платформера"></canvas>
+<div class="overlay" id="overlay"><div class="dialog"><h2 id="overlayTitle">Мастерская зовёт!</h2><p id="overlayText">Прыгай по ящикам, собирай гайки и не сталкивайся с вредными опилочными жуками.</p><button class="btn" id="start">Начать игру</button></div></div></div>
+<div class="hint">Клавиши ← → или A / D — движение · Пробел / ↑ / W — прыжок</div>
+<div class="controls"><button class="ctrl" data-key="left" aria-label="Влево">←</button><button class="ctrl jump" data-key="jump">ПРЫЖОК ↑</button><button class="ctrl" data-key="right" aria-label="Вправо">→</button></div>
+</section><div class="legend"><span>Собирай гайки</span><span>Перепрыгивай препятствия</span><span>Дойди до флага</span></div></main>
+<script>
+(()=>{
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),W=960,H=420;
+const $=id=>document.getElementById(id);let keys={},running=false,score=0,lives=3,frame=0,camera=0,player,coins=[],enemies=[],platforms=[],best=Number(localStorage.getItem('mebelMarioBest')||0);
+$('best').textContent=best;
+const worldW=2200,ground=370;
+function build(){platforms=[{x:0,y:ground,w:worldW,h:50},{x:210,y:305,w:130,h:18},{x:430,y:260,w:140,h:18},{x:680,y:310,w:150,h:18},{x:940,y:270,w:140,h:18},{x:1190,y:305,w:170,h:18},{x:1480,y:250,w:150,h:18},{x:1740,y:300,w:160,h:18}];
+coins=[260,300,480,525,730,780,985,1030,1240,1300,1530,1580,1800,1850,1980].map((x,i)=>({x,y:[265,265,220,220,270,270,230,230,265,265,210,210,260,260,325][i],got:false}));
+enemies=[{x:590,y:338,v:1.2,min:575,max:660,alive:true},{x:1080,y:338,v:1.5,min:1060,max:1160,alive:true},{x:1660,y:338,v:1.7,min:1640,max:1710,alive:true}];
+player={x:55,y:300,vx:0,vy:0,w:30,h:42,on:false,inv:0};camera=0}
+function reset(){score=0;lives=3;frame=0;build();updateHud()}
+function updateHud(){$('score').textContent=score;$('lives').textContent=lives}
+function start(){reset();running=true;$('overlay').hidden=true;requestAnimationFrame(loop)}
+function end(win){running=false;if(score>best){best=score;localStorage.setItem('mebelMarioBest',best);$('best').textContent=best}
+$('overlayTitle').textContent=win?'Уровень пройден! 🏆':'Попробуем ещё раз?';$('overlayText').textContent=win?'Отличная работа, мастер! Ты собрал '+score+' гаек.':'Жизни закончились. Собранные гайки: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
+function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
+function update(){frame++;let dir=(keys.right?1:0)-(keys.left?1:0);player.vx=dir*3.7;if((keys.jump||keys.up)&&player.on){player.vy=-11.8;player.on=false}
+player.vy=Math.min(player.vy+.52,13);player.x=Math.max(0,Math.min(worldW-player.w,player.x+player.vx));let oldY=player.y;player.y+=player.vy;player.on=false;
+for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+5&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.on=true}}
+if(player.y>H+40){hurt()}
+for(const c of coins){if(!c.got&&hit(player,{x:c.x-10,y:c.y-10,w:20,h:20})){c.got=true;score+=10;updateHud()}}
+for(const e of enemies){if(!e.alive)continue;e.x+=e.v;if(e.x<e.min||e.x>e.max)e.v*=-1;if(hit(player,{x:e.x,y:e.y,w:30,h:30})){if(player.vy>1&&player.y+player.h<e.y+18){e.alive=false;player.vy=-7;score+=20;updateHud()}else if(player.inv<=0)hurt()}}
+if(player.inv>0)player.inv--;camera=Math.max(0,Math.min(worldW-W,player.x-W*.36));if(player.x>worldW-100)end(true)}
+function hurt(){if(player.inv>0)return;lives--;updateHud();if(lives<=0){end(false);return}player.x=Math.max(30,player.x-90);player.y=250;player.vy=-5;player.inv=100}
+function draw(){let g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#8dc8b2');g.addColorStop(1,'#e1e6b8');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-camera,0);
+ctx.fillStyle='#78ad91';for(let i=0;i<14;i++){let x=i*190;ctx.beginPath();ctx.arc(x+45,ground,90,Math.PI,0);ctx.fill()}
+for(let i=0;i<worldW;i+=100){ctx.fillStyle=i%200?'#527b55':'#5f875c';ctx.fillRect(i,ground,100,50);ctx.fillStyle='#9bbd75';ctx.fillRect(i,ground,100,8);for(let j=12;j<90;j+=28){ctx.fillStyle='#78965f';ctx.fillRect(i+j,ground+20,12,5)}}
+for(const p of platforms.slice(1)){ctx.fillStyle='#a76f45';ctx.fillRect(p.x,p.y,p.w,p.h);ctx.fillStyle='#d5a06a';ctx.fillRect(p.x,p.y,p.w,6);ctx.strokeStyle='#744b34';for(let x=p.x+20;x<p.x+p.w;x+=38){ctx.beginPath();ctx.moveTo(x,p.y+7);ctx.lineTo(x,p.y+p.h);ctx.stroke()}}
+for(const c of coins){if(c.got)continue;ctx.fillStyle='#f7c94d';ctx.beginPath();ctx.arc(c.x,c.y,10+Math.sin(frame*.12+c.x)*1.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a66a24';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff0a5';ctx.fillRect(c.x-2,c.y-5,3,10)}
+for(const e of enemies){if(!e.alive)continue;ctx.fillStyle='#6b513d';ctx.fillRect(e.x,e.y+8,30,22);ctx.fillStyle='#9a7958';ctx.fillRect(e.x+4,e.y+3,22,12);ctx.fillStyle='#fff';ctx.fillRect(e.x+6,e.y+10,6,7);ctx.fillRect(e.x+19,e.y+10,6,7);ctx.fillStyle='#273126';ctx.fillRect(e.x+9,e.y+12,3,4);ctx.fillRect(e.x+21,e.y+12,3,4);ctx.fillStyle='#44352b';ctx.fillRect(e.x+3,e.y+28,8,4);ctx.fillRect(e.x+20,e.y+28,8,4)}
+// Finish flag
+ctx.fillStyle='#76563a';ctx.fillRect(worldW-95,ground-115,7,115);ctx.fillStyle='#e7efb1';ctx.beginPath();ctx.moveTo(worldW-88,ground-112);ctx.lineTo(worldW-35,ground-94);ctx.lineTo(worldW-88,ground-75);ctx.fill();
+if(player.inv%12<7){ctx.fillStyle='#314b38';ctx.fillRect(player.x+5,player.y+12,20,28);ctx.fillStyle='#efc18d';ctx.fillRect(player.x+6,player.y,20,18);ctx.fillStyle='#5b3828';ctx.fillRect(player.x+3,player.y-3,24,7);ctx.fillStyle='#26352b';ctx.fillRect(player.x+19,player.y+7,3,4);ctx.fillStyle='#e7d8b8';ctx.fillRect(player.x+2,player.y+38,12,5);ctx.fillRect(player.x+17,player.y+38,12,5);ctx.fillStyle='#c7ed8a';ctx.fillRect(player.x+5,player.y+19,20,5)}
+ctx.restore();ctx.fillStyle='#264b38';ctx.font='bold 14px system-ui';ctx.fillText('МАСТЕРСКАЯ',20,28)}
+function loop(){if(!running)return;update();draw();if(running)requestAnimationFrame(loop)}
+$('start').addEventListener('click',start);
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp',' ','a','A','d','D','w','W'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=true});
+window.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false;if(e.key==='ArrowUp'||e.key===' '||e.key==='w'||e.key==='W')keys.jump=false});
+document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;const on=e=>{e.preventDefault();keys[k]=true},off=e=>{e.preventDefault();keys[k]=false};b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)});
+build();draw();
+})();
+</script></body></html>
