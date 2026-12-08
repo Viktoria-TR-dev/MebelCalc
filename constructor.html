@@ -18,7 +18,7 @@
 </div><p class="footer-mini">MebelCalc · Предварительный онлайн-расчёт мебели</p></main>
 <footer class="site-footer"><div class="container footer-bottom"><span>© 2025 MebelCalc. Учебный проект.</span><span><a href="index.html">На главную</a></span></div></footer>
 <script>
-const FALLBACK_DATA = {"Questionnaire":[{"id":1,"group":"Изделие и габариты","question":"Какой тип мебели будем проектировать?","type":"select","default":"dresser","options":[{"value":"dresser","label":"Комод"},{"value":"wardrobe","label":"Шкаф-купе"},{"value":"kitchen","label":"Кухня"},{"value":"shelving","label":"Стеллаж"}]},{"id":2,"group":"Изделие и габариты","question":"Ширина изделия (мм)","type":"number","default":1000,"min":300,"max":5000,"unit":"мм"},{"id":3,"group":"Изделие и габариты","question":"Высота изделия (мм)","type":"number","default":850,"min":300,"max":3000,"unit":"мм"},{"id":4,"group":"Изделие и габариты","question":"Глубина изделия (мм)","type":"number","default":450,"min":200,"max":1500,"unit":"мм"},{"id":5,"group":"Конструкция и материалы","question":"Количество ящиков / секций","type":"select","default":4,"options":[{"value":2,"label":"2"},{"value":3,"label":"3"},{"value":4,"label":"4"},{"value":5,"label":"5"},{"value":6,"label":"6"}]},{"id":6,"group":"Конструкция и материалы","question":"Материал корпуса","type":"select","default":"egger","options":[{"value":"ldsp_standard","label":"ЛДСП стандарт"},{"value":"egger","label":"ЛДСП Эггер"},{"value":"mdf","label":"МДФ"}]},{"id":7,"group":"Конструкция и материалы","question":"Цвет изделия","type":"select","default":"white_oak","options":[{"value":"white_oak","label":"Белый дуб"},{"value":"graphite","label":"Графит"},{"value":"cashmere","label":"Кашемир"}]},{"id":8,"group":"Конструкция и материалы","question":"Тип фурнитуры","type":"select","default":"ball_blum","options":[{"value":"roller","label":"Роликовая"},{"value":"ball_blum","label":"Шариковая с доводчиком Blum"}]},{"id":9,"group":"Услуги и сервисы","question":"Дополнительные опции","type":"multiselect","default":[],"options":[{"value":"reinforced_bottom","label":"Усиленное дно"},{"value":"led","label":"LED-подсветка"},{"value":"glass","label":"Вставки из стекла"},{"value":"tabletop","label":"Настольница"}]},{"id":10,"group":"Услуги и сервисы","question":"Доставка и сборка","type":"select","default":"pickup","options":[{"value":"pickup","label":"Самовывоз"},{"value":"delivery_assembly","label":"Доставка + сборка"}]}],"PriceList":{"currency":"RUB","items":[{"id":"egger","name":"ЛДСП Эггер","unit":"м²","price":1650},{"id":"mdf","name":"МДФ","unit":"м²","price":3200},{"id":"blum_guides","name":"Направляющие с доводчиком","unit":"комплект","price":1175},{"id":"edge","name":"Кромка","unit":"погонный метр","price":120},{"id":"delivery_assembly","name":"Доставка и сборка","unit":"услуга","price":3500}]},"DemoProject":[{"id":"demo_1","name":"Комод Scandi","type":"dresser","dimensions":{"width":1000,"height":850,"depth":450,"unit":"мм"},"drawers":4,"material":"egger","color":"white_oak","hardware":"ball_blum"},{"id":"demo_2","name":"Высокий комод","type":"dresser","dimensions":{"width":800,"height":1100,"depth":450,"unit":"мм"},"drawers":5,"material":"egger","color":"cashmere","hardware":"ball_blum"},{"id":"demo_3","name":"Широкая тумба","type":"dresser","dimensions":{"width":1600,"height":750,"depth":450,"unit":"мм"},"drawers":3,"material":"egger","color":"graphite","hardware":"roller"}]};
+const FALLBACK_DATA = {"Questionnaire":[{"id":1,"group":"Изделие и габариты","question":"Какой тип мебели будем проектировать?","type":"select","default":"dresser","options":[{"value":"dresser","label":"Комод"},{"value":"wardrobe","label":"Шкаф-купе"},{"value":"kitchen","label":"Кухня"},{"value":"shelving","label":"Стеллаж"}]},{"id":2,"group":"Изделие и габариты","question":"Ширина изделия","type":"number","default":1000,"min":300,"max":5000,"unit":"мм"},{"id":3,"group":"Изделие и габариты","question":"Высота изделия","type":"number","default":850,"min":300,"max":3000,"unit":"мм"},{"id":4,"group":"Изделие и габариты","question":"Глубина изделия","type":"number","default":450,"min":200,"max":1500,"unit":"мм"},{"id":5,"group":"Конструкция и материалы","question":"Количество ящиков / секций","type":"select","default":4,"options":[{"value":2,"label":"2"},{"value":3,"label":"3"},{"value":4,"label":"4"},{"value":5,"label":"5"},{"value":6,"label":"6"}]},{"id":6,"group":"Конструкция и материалы","question":"Материал корпуса","type":"select","default":"egger","options":[{"value":"ldsp_standard","label":"ЛДСП стандарт"},{"value":"egger","label":"ЛДСП Эггер"},{"value":"mdf","label":"МДФ"}]},{"id":7,"group":"Конструкция и материалы","question":"Цвет изделия","type":"select","default":"white_oak","options":[{"value":"white_oak","label":"Белый дуб"},{"value":"graphite","label":"Графит"},{"value":"cashmere","label":"Кашемир"}]},{"id":8,"group":"Конструкция и материалы","question":"Тип фурнитуры","type":"select","default":"ball_blum","options":[{"value":"roller","label":"Роликовая"},{"value":"ball_blum","label":"Шариковая с доводчиком Blum"}]},{"id":9,"group":"Услуги и сервисы","question":"Дополнительные опции","type":"multiselect","default":[],"options":[{"value":"reinforced_bottom","label":"Усиленное дно"},{"value":"led","label":"LED-подсветка"},{"value":"glass","label":"Вставки из стекла"},{"value":"tabletop","label":"Настольница"}]},{"id":10,"group":"Услуги и сервисы","question":"Доставка и сборка","type":"select","default":"pickup","options":[{"value":"pickup","label":"Самовывоз"},{"value":"delivery_assembly","label":"Доставка + сборка"}]}],"PriceList":{"currency":"RUB","items":[{"id":"egger","name":"ЛДСП Эггер","unit":"м²","price":1650},{"id":"mdf","name":"МДФ","unit":"м²","price":3200},{"id":"blum_guides","name":"Направляющие с доводчиком","unit":"комплект","price":1175},{"id":"edge","name":"Кромка","unit":"погонный метр","price":120},{"id":"delivery_assembly","name":"Доставка и сборка","unit":"услуга","price":3500},{"id":"ldsp_standard","name":"ЛДСП стандарт","unit":"м²","price":1250},{"id":"type_wardrobe","name":"Надбавка за тип: шкаф-купе","unit":"услуга","price":1200},{"id":"type_kitchen","name":"Надбавка за тип: кухня","unit":"услуга","price":1800},{"id":"type_shelving","name":"Надбавка за тип: стеллаж","unit":"услуга","price":500},{"id":"color_graphite","name":"Цвет: графит","unit":"опция","price":250},{"id":"color_cashmere","name":"Цвет: кашемир","unit":"опция","price":350}]},"DemoProject":[{"id":"demo_1","name":"Комод Scandi","type":"dresser","dimensions":{"width":1000,"height":850,"depth":450,"unit":"мм"},"drawers":4,"material":"egger","color":"white_oak","hardware":"ball_blum"},{"id":"demo_2","name":"Высокий комод","type":"dresser","dimensions":{"width":800,"height":1100,"depth":450,"unit":"мм"},"drawers":5,"material":"egger","color":"cashmere","hardware":"ball_blum"},{"id":"demo_3","name":"Широкая тумба","type":"dresser","dimensions":{"width":1600,"height":750,"depth":450,"unit":"мм"},"drawers":3,"material":"egger","color":"graphite","hardware":"roller"}]};
 let appData = FALLBACK_DATA;
 let answers = {};
 let selectedPackage = "standard";
@@ -45,18 +45,48 @@ function renderForm(){
  });
 }
 const packageInfo={
- economy:{label:"Эконом",description:"Базовые материалы и роликовые направляющие. Практичное решение с минимальной стоимостью.",material:"ldsp_standard",hardware:"roller",factor:.88},
- standard:{label:"Стандарт",description:"Оптимальная комплектация: ЛДСП Эггер и шариковые направляющие с доводчиком.",material:"egger",hardware:"ball_blum",factor:1},
- premium:{label:"Премиум",description:"МДФ, фурнитура с доводчиком и расширенный запас на отделку и комплектующие.",material:"mdf",hardware:"ball_blum",factor:1.22}
+ economy:{label:"Эконом",description:"Базовый уровень расчёта: коэффициент комплектации 0,88.",factor:.88},
+ standard:{label:"Стандарт",description:"Сбалансированный уровень расчёта: базовый коэффициент 1,00.",factor:1},
+ premium:{label:"Премиум",description:"Расширенный уровень расчёта: коэффициент комплектации 1,22.",factor:1.22}
 };
-function packageCost(p){const a=Number(answers[2]||1000),h=Number(answers[3]||850),d=Number(answers[4]||450),drawers=Number(answers[5]||4);const area=(a*h*2+a*d*2+h*d)/(1e6);const mat=byId(p.material)?.price||1650;const hardware=p.hardware==="ball_blum"?(byId("blum_guides")?.price||1175):650;const edge=byId("edge")?.price||120;let total=area*mat+(drawers*hardware)+(2*(a+h+d)/1000)*edge+2200;const opts=answers[9]||[];if(opts.includes("reinforced_bottom"))total+=650;if(opts.includes("led"))total+=1400;if(opts.includes("glass"))total+=1800;if(opts.includes("tabletop"))total+=1100;if(answers[10]==="delivery_assembly")total+=(byId("delivery_assembly")?.price||3500);return Math.round(total*packageInfo[p].factor)}
-function renderEstimate(){
- const p=packageInfo[selectedPackage],w=Number(answers[2]),h=Number(answers[3]),d=Number(answers[4]),count=Number(answers[5]);const material=selectedPackage==="economy"?"ldsp_standard":selectedPackage==="premium"?"mdf":answers[6];const hardware=selectedPackage==="economy"?"roller":selectedPackage==="premium"?"ball_blum":answers[8];const area=(w*h*2+w*d*2+h*d)/1e6;const matPrice=material==="mdf"?(byId("mdf")?.price||3200):(byId("egger")?.price||1650);const materialName=material==="mdf"?"МДФ":material==="ldsp_standard"?"ЛДСП стандарт":"ЛДСП Эггер";const guidePrice=hardware==="ball_blum"?(byId("blum_guides")?.price||1175):650;const edgePrice=byId("edge")?.price||120;
- const rows=[["Материал корпуса · "+materialName,area.toFixed(2)+" м²",area*matPrice],["Фурнитура · "+(hardware==="ball_blum"?"Blum с доводчиком":"роликовая"),count+" компл.",count*guidePrice],["Кромка",((w+h+d)*2/1000).toFixed(1)+" п.м.",((w+h+d)*2/1000)*edgePrice],["Изготовление и сборка корпуса","1 услуга",2200]];
- (answers[9]||[]).forEach(id=>{const labels={reinforced_bottom:["Усиленное дно",650],led:["LED-подсветка",1400],glass:["Стеклянные вставки",1800],tabletop:["Настольница",1100]};if(labels[id])rows.push([labels[id][0],"1 опция",labels[id][1]])});
+function calculateRows(){
+ const w=Number(answers[2]||1000),h=Number(answers[3]||850),d=Number(answers[4]||450),count=Number(answers[5]||4);
+ const area=(w*h*2+w*d*2+h*d)/1e6;
+ const material=String(answers[6]||"egger");
+ const materialItem=byId(material);
+ const materialPrice=Number(materialItem?.price??1650);
+ const materialName=materialItem?.name||(material==="mdf"?"МДФ":"ЛДСП Эггер");
+ const hardware=String(answers[8]||"ball_blum");
+ const guidePrice=hardware==="ball_blum"?(byId("blum_guides")?.price||1175):650;
+ const type=String(answers[1]||"dresser"),color=String(answers[7]||"white_oak");
+ const typeSurcharge=Number(byId("type_"+type)?.price||0);
+ const colorSurcharge=Number(byId("color_"+color)?.price||0);
+ const edgePrice=Number(byId("edge")?.price||120);
+ const rows=[
+  ["Тип изделия · "+optionLabel(1,type),"1 изделие",typeSurcharge],
+  ["Материал корпуса · "+materialName,area.toFixed(2)+" м²",area*materialPrice],
+  ["Фурнитура · "+(hardware==="ball_blum"?"Blum с доводчиком":"роликовая"),count+" компл.",count*guidePrice],
+  ["Кромка",((w+h+d)*2/1000).toFixed(1)+" п.м.",((w+h+d)*2/1000)*edgePrice],
+  ["Изготовление и сборка корпуса","1 услуга",2200],
+  ["Цвет · "+optionLabel(7,color),"1 опция",colorSurcharge]
+ ];
+ (answers[9]||[]).forEach(id=>{
+  const labels={reinforced_bottom:["Усиленное дно",650],led:["LED-подсветка",1400],glass:["Стеклянные вставки",1800],tabletop:["Настольница",1100]};
+  if(labels[id])rows.push([labels[id][0],"1 опция",labels[id][1]]);
+ });
  if(answers[10]==="delivery_assembly")rows.push(["Доставка и сборка","1 услуга",byId("delivery_assembly")?.price||3500]);
- const raw=rows.reduce((s,r)=>s+r[2],0)*p.factor;const total=Math.round(raw);document.getElementById("estimate-lines").innerHTML=rows.map(r=>'<div class="estimate-row"><span>'+r[0]+'<small>'+r[1]+'</small></span><b>'+money(r[2]*p.factor)+'</b></div>').join("");
- const discount=promoApplied?Math.round(total*.1):0;document.getElementById("estimate-total").textContent=money(total-discount);document.getElementById("discount-value").textContent="−"+money(discount);document.getElementById("discount-row").classList.toggle("visible",promoApplied);
+ return rows;
+}
+function packageCost(p){return Math.round(calculateRows().reduce((sum,row)=>sum+row[2],0)*packageInfo[p].factor)}
+function renderEstimate(){
+ const p=packageInfo[selectedPackage],rows=calculateRows();
+ const raw=rows.reduce((sum,row)=>sum+row[2],0)*p.factor;
+ const total=Math.round(raw);
+ document.getElementById("estimate-lines").innerHTML=rows.map(r=>'<div class="estimate-row"><span>'+r[0]+'<small>'+r[1]+'</small></span><b>'+money(r[2]*p.factor)+'</b></div>').join("");
+ const discount=promoApplied?Math.round(total*.1):0;
+ document.getElementById("estimate-total").textContent=money(total-discount);
+ document.getElementById("discount-value").textContent="−"+money(discount);
+ document.getElementById("discount-row").classList.toggle("visible",promoApplied);
 }
 function renderComparison(){document.getElementById("compare-body").innerHTML=[["Материал","ЛДСП стандарт","ЛДСП Эггер","МДФ"],["Фурнитура","Роликовая","Blum","Blum"],["Уровень цены",...["economy","standard","premium"].map(x=>money(packageCost(x))) ]].map(row=>"<tr>"+row.map((v,i)=>"<td class='"+(i===["economy","standard","premium"].indexOf(selectedPackage)+1?"chosen":"")+"'>"+v+"</td>").join("")+"</tr>").join("")}
 function draw(){
