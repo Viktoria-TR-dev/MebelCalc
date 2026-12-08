@@ -35,7 +35,7 @@ enemies=[{x:590,y:338,v:1.2,min:575,max:660,alive:true},{x:1080,y:338,v:1.5,min:
 player={x:55,y:300,vx:0,vy:0,w:30,h:42,on:false,inv:0};camera=0}
 function reset(){score=0;lives=3;frame=0;build();updateHud()}
 function updateHud(){$('score').textContent=score;$('lives').textContent=lives}
-function start(){reset();running=true;$('overlay').hidden=true;if(!musicOn)enableMusic();requestAnimationFrame(loop)}
+function start(){reset();running=true;$('overlay').hidden=true;if(!musicOn){musicOn=true;enableMusic()}requestAnimationFrame(loop)}
 function end(win){running=false;if(score>best){best=score;localStorage.setItem('mebelMarioBest',best);$('best').textContent=best}
 $('overlayTitle').textContent=win?'Уровень пройден! 🏆':'Попробуем ещё раз?';$('overlayText').textContent=win?'Отличная работа, мастер! Ты собрал '+score+' гаек.':'Жизни закончились. Собранные гайки: '+score+'. Попробуй ещё раз!';$('start').textContent='Играть снова';$('overlay').hidden=false}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
